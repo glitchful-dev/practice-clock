@@ -34,6 +34,7 @@
   gap: var(--spacing-sm);
   font-size: var(--font-size-md);
   color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .separator {

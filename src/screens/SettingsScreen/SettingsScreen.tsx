@@ -1,4 +1,5 @@
 import { useAppContext } from '../../context/AppContext';
+import { useTheme, type ThemePreference } from '../../context/ThemeContext';
 import {
   QUESTION_MODES,
   QUESTION_MODE_LABELS,
@@ -21,9 +22,16 @@ const granularityOptions = Object.values(GRANULARITY).map((value) => ({
   label: GRANULARITY_LABELS[value],
 }));
 
+const themeOptions = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+];
+
 export const SettingsScreen: React.FC = () => {
   const { state, dispatch } = useAppContext();
   const { settings } = state;
+  const { preference, setPreference } = useTheme();
 
   const handleStart = () => {
     dispatch({ type: 'START_PRACTICE' });
@@ -54,6 +62,16 @@ export const SettingsScreen: React.FC = () => {
           onChange={(value) =>
             dispatch({ type: 'SET_GRANULARITY', payload: value as Granularity })
           }
+        />
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Theme</h2>
+        <RadioGroup
+          name="theme"
+          options={themeOptions}
+          value={preference}
+          onChange={(value) => setPreference(value as ThemePreference)}
         />
       </section>
 

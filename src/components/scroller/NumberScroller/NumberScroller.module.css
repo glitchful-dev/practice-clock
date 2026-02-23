@@ -21,7 +21,7 @@
   transform: translateY(-50%);
   background-color: var(--color-primary);
   opacity: 0.15;
-  border-radius: var(--border-radius-sm);
+  border-radius: var(--border-radius);
   pointer-events: none;
   z-index: 1;
 }

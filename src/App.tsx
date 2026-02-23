@@ -1,4 +1,5 @@
 import { AppProvider, useAppContext } from './context/AppContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { SettingsScreen } from './screens/SettingsScreen/SettingsScreen';
 import { PracticeScreen } from './screens/PracticeScreen/PracticeScreen';
 import styles from './App.module.css';
@@ -15,9 +16,11 @@ const AppContent: React.FC = () => {
 
 function App() {
   return (
-    <AppProvider>
-      <AppContent />
-    </AppProvider>
+    <ThemeProvider>
+      <AppProvider>
+        <AppContent />
+      </AppProvider>
+    </ThemeProvider>
   );
 }
 

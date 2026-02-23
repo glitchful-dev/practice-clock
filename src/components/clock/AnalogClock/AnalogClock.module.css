@@ -1,0 +1,6 @@
+.clock {
+  width: min(50vw, 40vh);
+  height: min(50vw, 40vh);
+  max-width: 300px;
+  max-height: 300px;
+}

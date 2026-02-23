@@ -1,0 +1,15 @@
+export const UI = {
+  SCROLLER_VISIBLE_ITEMS: 3,
+  SCROLLER_ITEM_HEIGHT_REM: 3,
+  SNAP_ANIMATION_MS: 150,
+  WHEEL_SENSITIVITY: 1,
+  DRAG_SENSITIVITY: 1.5,
+} as const;
+
+export const SCROLLER_DIGITS = {
+  HOUR_TENS: [0, 1],
+  HOUR_ONES_WHEN_TENS_ZERO: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+  HOUR_ONES_WHEN_TENS_ONE: [0, 1, 2],
+  MINUTE_TENS: [0, 1, 2, 3, 4, 5],
+  MINUTE_ONES: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+} as const;

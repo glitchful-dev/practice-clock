@@ -32,6 +32,7 @@ export const SettingsScreen: React.FC = () => {
   const { state, dispatch } = useAppContext();
   const { settings } = state;
   const { preference, setPreference } = useTheme();
+  const isClockPhrasesMode = settings.questionMode === QUESTION_MODES.CLOCK_PHRASES;
 
   const handleStart = () => {
     dispatch({ type: 'START_PRACTICE' });
@@ -53,17 +54,19 @@ export const SettingsScreen: React.FC = () => {
         />
       </section>
 
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Minute Difficulty</h2>
-        <RadioGroup
-          name="granularity"
-          options={granularityOptions}
-          value={settings.granularity}
-          onChange={(value) =>
-            dispatch({ type: 'SET_GRANULARITY', payload: value as Granularity })
-          }
-        />
-      </section>
+      {!isClockPhrasesMode && (
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Minute Difficulty</h2>
+          <RadioGroup
+            name="granularity"
+            options={granularityOptions}
+            value={settings.granularity}
+            onChange={(value) =>
+              dispatch({ type: 'SET_GRANULARITY', payload: value as Granularity })
+            }
+          />
+        </section>
+      )}
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Theme</h2>

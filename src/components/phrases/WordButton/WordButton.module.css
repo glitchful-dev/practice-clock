@@ -1,0 +1,49 @@
+.wordButton {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s, opacity 0.2s;
+}
+
+.wordButton:hover:not(:disabled) {
+  background-color: var(--color-primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.wordButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.wordButton:disabled {
+  cursor: not-allowed;
+}
+
+.used {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
+  background-color: #fee2e2;
+  border-color: #ef4444;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+:root[data-theme="dark"] .shake {
+  background-color: #450a0a;
+  border-color: #dc2626;
+}

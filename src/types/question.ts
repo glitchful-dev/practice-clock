@@ -8,11 +8,14 @@ export interface TimeOffset {
   minutes: number;
 }
 
+import type { ClockPhraseData } from './clockPhrases';
+
 export interface Question {
   displayTime: ClockTime;
   correctAnswer: ClockTime;
   questionText: string;
   offset?: TimeOffset;
+  clockPhraseData?: ClockPhraseData;
 }
 
 export interface UserAnswer {

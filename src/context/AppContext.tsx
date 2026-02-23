@@ -1,7 +1,7 @@
 import { createContext, useContext, useReducer, type ReactNode } from 'react';
 import { QUESTION_MODES, GRANULARITY } from '../constants';
 import type { QuestionMode, Granularity } from '../constants';
-import type { Settings, Question, UserAnswer, ClockTime } from '../types';
+import type { Settings, Question, UserAnswer, ClockTime, ClockPhrasesState } from '../types';
 
 export type Screen = 'settings' | 'practice';
 
@@ -11,6 +11,7 @@ interface AppState {
   currentQuestion: Question | null;
   userAnswer: UserAnswer;
   correctCount: number;
+  clockPhrasesState: ClockPhrasesState;
 }
 
 type AppAction =
@@ -21,7 +22,10 @@ type AppAction =
   | { type: 'UPDATE_ANSWER'; payload: Partial<UserAnswer> }
   | { type: 'RESET_ANSWER'; payload: ClockTime }
   | { type: 'INCREMENT_CORRECT' }
-  | { type: 'RETURN_TO_SETTINGS' };
+  | { type: 'RETURN_TO_SETTINGS' }
+  | { type: 'SELECT_PHRASE_WORD'; payload: { word: string; isCorrect: boolean } }
+  | { type: 'RESET_PHRASE_STATE' }
+  | { type: 'CLEAR_WRONG_WORD_ANIMATION' };
 
 const initialState: AppState = {
   screen: 'settings',
@@ -32,6 +36,11 @@ const initialState: AppState = {
   currentQuestion: null,
   userAnswer: { hourTens: 0, hourOnes: 1, minuteTens: 0, minuteOnes: 0 },
   correctCount: 0,
+  clockPhrasesState: {
+    selectedWords: [],
+    mistakesCount: 0,
+    lastWrongWord: null,
+  },
 };
 
 function appReducer(state: AppState, action: AppAction): AppState {
@@ -82,6 +91,48 @@ function appReducer(state: AppState, action: AppAction): AppState {
         screen: 'settings',
         currentQuestion: null,
         correctCount: 0,
+        clockPhrasesState: {
+          selectedWords: [],
+          mistakesCount: 0,
+          lastWrongWord: null,
+        },
+      };
+    case 'SELECT_PHRASE_WORD':
+      if (action.payload.isCorrect) {
+        return {
+          ...state,
+          clockPhrasesState: {
+            ...state.clockPhrasesState,
+            selectedWords: [...state.clockPhrasesState.selectedWords, action.payload.word],
+            lastWrongWord: null,
+          },
+        };
+      } else {
+        return {
+          ...state,
+          clockPhrasesState: {
+            ...state.clockPhrasesState,
+            mistakesCount: state.clockPhrasesState.mistakesCount + 1,
+            lastWrongWord: action.payload.word,
+          },
+        };
+      }
+    case 'RESET_PHRASE_STATE':
+      return {
+        ...state,
+        clockPhrasesState: {
+          ...state.clockPhrasesState,
+          selectedWords: [],
+          lastWrongWord: null,
+        },
+      };
+    case 'CLEAR_WRONG_WORD_ANIMATION':
+      return {
+        ...state,
+        clockPhrasesState: {
+          ...state.clockPhrasesState,
+          lastWrongWord: null,
+        },
       };
     default:
       return state;

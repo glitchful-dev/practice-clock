@@ -2,10 +2,12 @@ import {
   QUESTION_MODES,
   GRANULARITY_VALUES,
   OFFSET_RANGES,
+  QUARTER_HOUR_MINUTES,
   type Granularity,
 } from '../constants';
 import type { Settings, Question, ClockTime } from '../types';
 import { addTime, subtractTime, randomInt, randomFromArray } from './timeCalculations';
+import { generateClockPhraseData } from './clockPhraseGenerator';
 
 function roundToGranularity(minutes: number, granularity: Granularity): number {
   const validValues = GRANULARITY_VALUES[granularity];
@@ -91,6 +93,20 @@ export function generateQuestion(settings: Settings): Question {
         correctAnswer: answerTime,
         questionText,
         offset: { hours: offsetHours, minutes: offsetMinutes },
+      };
+    }
+
+    case QUESTION_MODES.CLOCK_PHRASES: {
+      const minutes = randomFromArray([...QUARTER_HOUR_MINUTES]);
+      const hours = randomInt(1, 12);
+      const displayTime = { hours, minutes };
+      const clockPhraseData = generateClockPhraseData(hours, minutes);
+
+      return {
+        displayTime,
+        correctAnswer: displayTime,
+        questionText: 'What time is it?',
+        clockPhraseData,
       };
     }
 

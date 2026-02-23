@@ -1,0 +1,1 @@
+export { WordButton } from './WordButton';

@@ -1,5 +1,5 @@
 import type { PhraseWord } from '../../../types';
-import { WordButton } from '../WordButton';
+import { WordButton } from '../WordButton/WordButton';
 import styles from './WordBank.module.css';
 
 interface WordBankProps {

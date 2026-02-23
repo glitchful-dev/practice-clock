@@ -1,1 +1,0 @@
-export { WordBank } from './WordBank';

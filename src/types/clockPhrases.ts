@@ -1,4 +1,4 @@
-export type PhraseWordType = 'hour' | 'keyword' | 'distractor';
+type PhraseWordType = 'hour' | 'keyword' | 'distractor';
 
 export interface PhraseWord {
   id: string;

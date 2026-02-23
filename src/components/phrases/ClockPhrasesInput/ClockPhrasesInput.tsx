@@ -1,6 +1,6 @@
 import type { PhraseWord, ClockPhraseData } from '../../../types';
-import { PhraseBuilder } from '../PhraseBuilder';
-import { WordBank } from '../WordBank';
+import { PhraseBuilder } from '../PhraseBuilder/PhraseBuilder';
+import { WordBank } from '../WordBank/WordBank';
 import styles from './ClockPhrasesInput.module.css';
 
 interface ClockPhrasesInputProps {

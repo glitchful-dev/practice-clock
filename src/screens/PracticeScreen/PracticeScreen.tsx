@@ -3,7 +3,7 @@ import { useAppContext } from '../../context/AppContext';
 import { QUESTION_MODES } from '../../constants';
 import { AnalogClock } from '../../components/clock/AnalogClock/AnalogClock';
 import { TimeInput } from '../../components/scroller/TimeInput/TimeInput';
-import { ClockPhrasesInput } from '../../components/phrases/ClockPhrasesInput';
+import { ClockPhrasesInput } from '../../components/phrases/ClockPhrasesInput/ClockPhrasesInput';
 import { Button } from '../../components/common/Button/Button';
 import { generateQuestion } from '../../utils/questionGenerator';
 import { isAnswerCorrect } from '../../utils/timeCalculations';
